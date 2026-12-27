@@ -16,5 +16,19 @@
       "command": ["npx", "-y", "shadcn@latest", "mcp"],
       "enabled": true
     }
+  },
+  "agents": {
+    "orchestrator": {
+      "mode": "primary",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        {
+          "action": "subagent",
+          "resource": "backend-reviewer",
+          "effect": "allow"
+        },
+        { "action": "subagent", "resource": "frontend-ui", "effect": "allow" }
+      ]
+    }
   }
 }
