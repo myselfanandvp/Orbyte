@@ -1,0 +1,88 @@
+name: orbyte
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-orbyte}
+      POSTGRES_USER: ${POSTGRES_USER:-orbyte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orbyte_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"${POSTGRES_USER:-orbyte}\" -d \"${POSTGRES_DB:-orbyte}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    ports:
+      - "127.0.0.1:5432:5432"
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    working_dir: /app
+    command: >
+      sh -c "uv sync --locked &&
+             uv run --no-sync python /workspace/backend/manage.py migrate &&
+             exec uv run --no-sync python /workspace/backend/manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-local-development-only}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      DB_NAME: ${POSTGRES_DB:-orbyte}
+      DB_USER: ${POSTGRES_USER:-orbyte}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-orbyte_dev_password}
+      DB_HOST: db
+      DB_PORT: 5432
+      PYTHONPATH: /workspace/backend:/workspace/backend/src
+    volumes:
+      - ./backend:/workspace/backend
+      - backend_venv:/app/.venv
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: sync
+          path: ./frontend/public
+          target: /app/public
+        - action: sync
+          path: ./frontend/index.html
+          target: /app/index.html
+        - action: sync+restart
+          path: ./frontend/vite.config.ts
+          target: /app/vite.config.ts
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/package-lock.json
+volumes:
+  postgres_data:
+    name: orbyte_postgres_data
+  backend_venv:
+    name: orbyte_backend_venv
