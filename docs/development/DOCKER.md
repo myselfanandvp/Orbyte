@@ -5,7 +5,7 @@ Orbyte runs as three services: a React/Vite frontend, a Django REST backend, and
 ## Prerequisites
 
 - Docker Engine
-- Docker Compose v2.22.0 or newer (Compose Watch is required)
+- Docker Compose v2.23.0 or newer (required for the `sync+restart` Compose Watch action)
 
 ## Start the stack
 
