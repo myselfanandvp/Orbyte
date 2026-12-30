@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scroll Video 3D Project Planner"
+  short_description: "Plan scroll-controlled, pre-rendered 3D web experiences"
+  default_prompt: "Use $scroll-video-3d-project-planner to plan a cinematic website driven by scroll-scrubbed video or image sequences, not real-time 3D."
