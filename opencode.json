@@ -4,15 +4,23 @@
     "servers": {
       "playwright": {
         "type": "local",
-        "command": ["npx", "@playwright/mcp@latest"]
+        "command": ["npx", "-y", "@playwright/mcp@latest"]
       },
       "context7": {
-        "type": "local",
-        "command": ["npx", "-y", "@upstash/context7-mcp"]
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
       },
       "shadcn": {
         "type": "local",
         "command": ["npx", "-y", "shadcn@latest", "mcp"]
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer env:Token"
+        }
       }
     }
   },
@@ -20,13 +28,21 @@
     "orchestrator": {
       "mode": "primary",
       "permissions": [
-        { "action": "subagent", "resource": "*", "effect": "deny" },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
         {
           "action": "subagent",
           "resource": "backend-reviewer",
           "effect": "allow"
         },
-        { "action": "subagent", "resource": "frontend-ui", "effect": "allow" }
+        {
+          "action": "subagent",
+          "resource": "frontend-ui",
+          "effect": "allow"
+        }
       ]
     },
     "frontend-ui": {

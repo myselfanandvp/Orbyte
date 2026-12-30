@@ -14,6 +14,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "frontend-ui-engineering": {
+      "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "computedHash": "3d7805aab531c1696ed95d54f745bf2a9983be48a8c34bb7239ffd5659651150",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
       "commit": "6ee57c6a2942d0ab868b022229f5a20c306e9f9a",
       "computedHash": "a9c6dc802575b1c8e4e270b26a9fa4f73e4040736210bb171c38c764e86278ef",
