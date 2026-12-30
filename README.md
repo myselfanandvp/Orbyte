@@ -544,3 +544,15 @@ The goal is not to build another chatbot or another management dashboard.
 The goal is to build an intelligent organizational layer that helps people understand their company, discover the information they need, and navigate their work with less friction.
 
 **Orbyte — Your organization, connected.**
+
+
+## Docker Development
+
+Orbyte includes a Docker Compose development environment for the React/Vite frontend, Django REST backend, and PostgreSQL database.
+
+    cp .env.example .env
+    docker compose up --build --watch
+
+The frontend uses Compose Watch for source synchronization, the backend source is bind-mounted into its container, and PostgreSQL data is stored in the persistent named volume orbyte_postgres_data.
+
+See [docs/development/DOCKER.md](docs/development/DOCKER.md) for prerequisites, environment configuration, development workflows, and database persistence details.
