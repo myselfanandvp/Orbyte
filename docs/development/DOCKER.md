@@ -13,6 +13,7 @@ From the repository root:
 
     cp .env.example .env
     # Edit .env and set a private local password and Django secret.
+    cd backend && uv lock && cd ..
     docker compose up --build --watch
 
 The first startup builds the application images, installs Python and Node dependencies, waits for PostgreSQL to become healthy, applies Django migrations, and starts both development servers.
@@ -28,7 +29,7 @@ The first startup builds the application images, installs Python and Node depend
 
 The backend source directory is bind-mounted into the backend container at /workspace/backend. Django's development server watches Python files and reloads when they change. The Python environment is stored separately in the named orbyte_backend_venv volume, so host files cannot overwrite the container's virtual environment.
 
-Python dependency metadata is copied into the image. When dependencies change, update the lockfile on the host and rebuild:
+Python dependency metadata is copied into the image. Run `uv lock` in the backend directory before the first build and whenever dependencies change. The Docker image also refreshes its build-layer lock before installing, so the container can bootstrap from an out-of-date checked-in lock. Commit the regenerated host `uv.lock` together with `pyproject.toml`. Rebuild after dependency changes:
 
     cd backend
     uv lock
