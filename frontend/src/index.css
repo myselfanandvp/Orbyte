@@ -1,186 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-/* Enable class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
-
-/* =========================================
-   ORBYTE DESIGN SYSTEM — COLOR TOKENS
-========================================= */
 
 :root {
   color-scheme: light;
-
-  /* Brand */
-  --orbyte-primary: #0037b0;
-  --orbyte-secondary: #4b41e1;
-  --orbyte-tertiary: #004b5d;
-
-  /* Background */
-  --orbyte-background: #f8fafc;
-  --orbyte-on-background: #131b2e;
-
-  /* Surfaces */
+  --orbyte-primary: #087f62;
+  --orbyte-secondary: #176b62;
+  --orbyte-tertiary: #39b99a;
+  --orbyte-background: #f4f8f6;
+  --orbyte-on-background: #13221e;
   --orbyte-surface: #ffffff;
-  --orbyte-surface-dim: #f1f5f9;
+  --orbyte-surface-dim: #eaf1ed;
   --orbyte-surface-bright: #ffffff;
   --orbyte-surface-container-lowest: #ffffff;
-  --orbyte-surface-container-low: #f8fafc;
-  --orbyte-surface-container: #f1f5f9;
-  --orbyte-surface-container-high: #e2e8f0;
-  --orbyte-surface-container-highest: #cbd5e1;
-
-  /* Text */
-  --orbyte-on-surface: #131b2e;
-  --orbyte-on-surface-variant: #434655;
-
-  /* Brand containers */
-  --orbyte-primary-container: #1d4ed8;
+  --orbyte-surface-container-low: #f7faf8;
+  --orbyte-surface-container: #edf4f0;
+  --orbyte-surface-container-high: #e1ece6;
+  --orbyte-surface-container-highest: #d1e0d8;
+  --orbyte-on-surface: #13221e;
+  --orbyte-on-surface-variant: #53665e;
+  --orbyte-primary-container: #d4f3e7;
   --orbyte-on-primary: #ffffff;
-  --orbyte-on-primary-container: #ffffff;
-
-  --orbyte-secondary-container: #e2dfff;
+  --orbyte-on-primary-container: #075c47;
+  --orbyte-secondary-container: #d9eee8;
   --orbyte-on-secondary: #ffffff;
-  --orbyte-on-secondary-container: #1d00a5;
-
-  --orbyte-tertiary-container: #ddf4ff;
-  --orbyte-on-tertiary: #ffffff;
-  --orbyte-on-tertiary-container: #003543;
-
-  /* Surface variants and borders */
-  --orbyte-surface-variant: #e2e8f0;
-  --orbyte-outline: #64748b;
-  --orbyte-outline-variant: #e2e8f0;
-
-  /* Inverse */
-  --orbyte-inverse-surface: #1e293b;
-  --orbyte-inverse-on-surface: #f8fafc;
-  --orbyte-inverse-primary: #b7c4ff;
-
-  /* Error */
-  --orbyte-error: #ba1a1a;
+  --orbyte-on-secondary-container: #164b43;
+  --orbyte-tertiary-container: #d1f7eb;
+  --orbyte-on-tertiary: #073c31;
+  --orbyte-on-tertiary-container: #075c47;
+  --orbyte-surface-variant: #e1ece6;
+  --orbyte-outline: #75877e;
+  --orbyte-outline-variant: #d8e4dd;
+  --orbyte-inverse-surface: #1d3029;
+  --orbyte-inverse-on-surface: #eaf4ee;
+  --orbyte-inverse-primary: #8ce1c3;
+  --orbyte-error: #b42332;
   --orbyte-on-error: #ffffff;
-  --orbyte-error-container: #ffdad6;
-  --orbyte-on-error-container: #93000a;
-
-  /* Success */
-  --orbyte-success: #15803d;
+  --orbyte-error-container: #fee4e5;
+  --orbyte-on-error-container: #7d1722;
+  --orbyte-success: #087f62;
   --orbyte-on-success: #ffffff;
-  --orbyte-success-container: #dcfce7;
-  --orbyte-on-success-container: #14532d;
-
-  /* Warning */
-  --orbyte-warning: #b45309;
+  --orbyte-success-container: #d4f3e7;
+  --orbyte-on-success-container: #075c47;
+  --orbyte-warning: #a65d12;
   --orbyte-on-warning: #ffffff;
-  --orbyte-warning-container: #fef3c7;
-  --orbyte-on-warning-container: #78350f;
-
-  /* Info */
-  --orbyte-info: #0369a1;
+  --orbyte-warning-container: #fff0d6;
+  --orbyte-on-warning-container: #70400c;
+  --orbyte-info: #246b83;
   --orbyte-on-info: #ffffff;
-  --orbyte-info-container: #e0f2fe;
-  --orbyte-on-info-container: #0c4a6e;
+  --orbyte-info-container: #dceff5;
+  --orbyte-on-info-container: #174b5c;
+  --orbyte-brand-glow: radial-gradient(ellipse at 18% 22%, rgb(21 174 132 / 24%), transparent 42%), radial-gradient(ellipse at 82% 10%, rgb(21 113 105 / 18%), transparent 36%);
 }
 
 .dark {
   color-scheme: dark;
-
-  /* Brand */
-  --orbyte-primary: #b7c4ff;
-  --orbyte-secondary: #c3c0ff;
-  --orbyte-tertiary: #6cd3f7;
-
-  /* Background */
-  --orbyte-background: #0b1326;
-  --orbyte-on-background: #e2e8f0;
-
-  /* Surfaces */
-  --orbyte-surface: #0f172a;
-  --orbyte-surface-dim: #060e20;
-  --orbyte-surface-bright: #1e293b;
-  --orbyte-surface-container-lowest: #060e20;
-  --orbyte-surface-container-low: #131b2e;
-  --orbyte-surface-container: #171f33;
-  --orbyte-surface-container-high: #222a3d;
-  --orbyte-surface-container-highest: #2d3449;
-
-  /* Text */
-  --orbyte-on-surface: #e2e8f0;
-  --orbyte-on-surface-variant: #cbd5e1;
-
-  /* Brand containers */
-  --orbyte-primary-container: #1d4ed8;
-  --orbyte-on-primary: #002682;
-  --orbyte-on-primary-container: #ffffff;
-
-  --orbyte-secondary-container: #3626ce;
-  --orbyte-on-secondary: #1d00a5;
-  --orbyte-on-secondary-container: #e2dfff;
-
-  --orbyte-tertiary-container: #004e61;
-  --orbyte-on-tertiary: #003543;
-  --orbyte-on-tertiary-container: #b7eaff;
-
-  /* Surface variants and borders */
-  --orbyte-surface-variant: #334155;
-  --orbyte-outline: #94a3b8;
-  --orbyte-outline-variant: #2d3748;
-
-  /* Inverse */
-  --orbyte-inverse-surface: #f1f5f9;
-  --orbyte-inverse-on-surface: #0f172a;
-  --orbyte-inverse-primary: #1d4ed8;
-
-  /* Error */
+  --orbyte-primary: #50d5aa;
+  --orbyte-secondary: #69c9b0;
+  --orbyte-tertiary: #2b9d83;
+  --orbyte-background: #080e0c;
+  --orbyte-on-background: #e8f3ee;
+  --orbyte-surface: #0c1511;
+  --orbyte-surface-dim: #060b09;
+  --orbyte-surface-bright: #17231d;
+  --orbyte-surface-container-lowest: #060b09;
+  --orbyte-surface-container-low: #0d1813;
+  --orbyte-surface-container: #111e18;
+  --orbyte-surface-container-high: #192820;
+  --orbyte-surface-container-highest: #26372e;
+  --orbyte-on-surface: #e8f3ee;
+  --orbyte-on-surface-variant: #a3b7ac;
+  --orbyte-primary-container: #075c47;
+  --orbyte-on-primary: #04251c;
+  --orbyte-on-primary-container: #baf6df;
+  --orbyte-secondary-container: #174b40;
+  --orbyte-on-secondary: #082a22;
+  --orbyte-on-secondary-container: #c1eee0;
+  --orbyte-tertiary-container: #174d40;
+  --orbyte-on-tertiary: #06291f;
+  --orbyte-on-tertiary-container: #c1f3e4;
+  --orbyte-surface-variant: #26372e;
+  --orbyte-outline: #7f988a;
+  --orbyte-outline-variant: #263a30;
+  --orbyte-inverse-surface: #e8f3ee;
+  --orbyte-inverse-on-surface: #17231d;
+  --orbyte-inverse-primary: #087f62;
   --orbyte-error: #ffb4ab;
   --orbyte-on-error: #690005;
   --orbyte-error-container: #93000a;
   --orbyte-on-error-container: #ffdad6;
-
-  /* Success */
-  --orbyte-success: #15803d;
-  --orbyte-on-success: #ffffff;
-  --orbyte-success-container: #dcfce7;
-  --orbyte-on-success-container: #14532d;
-
-  /* Warning */
-  --orbyte-warning: #b45309;
-  --orbyte-on-warning: #ffffff;
-  --orbyte-warning-container: #fef3c7;
-  --orbyte-on-warning-container: #78350f;
-
-  /* Info */
-  --orbyte-info: #0369a1;
-  --orbyte-on-info: #ffffff;
-  --orbyte-info-container: #e0f2fe;
-  --orbyte-on-info-container: #0c4a6e;
+  --orbyte-success: #50d5aa;
+  --orbyte-on-success: #04251c;
+  --orbyte-success-container: #075c47;
+  --orbyte-on-success-container: #baf6df;
+  --orbyte-warning: #f4bd72;
+  --orbyte-on-warning: #3d2607;
+  --orbyte-warning-container: #70400c;
+  --orbyte-on-warning-container: #ffdfb3;
+  --orbyte-info: #8dd7ed;
+  --orbyte-on-info: #083344;
+  --orbyte-info-container: #174b5c;
+  --orbyte-on-info-container: #d5f4fc;
+  --orbyte-brand-glow: radial-gradient(ellipse at 18% 22%, rgb(28 207 154 / 18%), transparent 42%), radial-gradient(ellipse at 82% 10%, rgb(17 117 100 / 22%), transparent 36%);
 }
 
-/* =========================================
-   TAILWIND V4 THEME MAPPING
-========================================= */
-
 @theme inline {
-  /* Brand */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+  --background-image-brand-glow: var(--orbyte-brand-glow);
   --color-primary: var(--orbyte-primary);
   --color-primary-container: var(--orbyte-primary-container);
   --color-on-primary: var(--orbyte-on-primary);
   --color-on-primary-container: var(--orbyte-on-primary-container);
-
   --color-secondary: var(--orbyte-secondary);
   --color-secondary-container: var(--orbyte-secondary-container);
   --color-on-secondary: var(--orbyte-on-secondary);
   --color-on-secondary-container: var(--orbyte-on-secondary-container);
-
   --color-tertiary: var(--orbyte-tertiary);
   --color-tertiary-container: var(--orbyte-tertiary-container);
   --color-on-tertiary: var(--orbyte-on-tertiary);
   --color-on-tertiary-container: var(--orbyte-on-tertiary-container);
-
-  /* Background */
   --color-background: var(--orbyte-background);
   --color-on-background: var(--orbyte-on-background);
-
-  /* Surfaces */
   --color-surface: var(--orbyte-surface);
   --color-surface-dim: var(--orbyte-surface-dim);
   --color-surface-bright: var(--orbyte-surface-bright);
@@ -192,34 +135,37 @@
   --color-on-surface: var(--orbyte-on-surface);
   --color-on-surface-variant: var(--orbyte-on-surface-variant);
   --color-surface-variant: var(--orbyte-surface-variant);
-
-  /* Borders */
   --color-outline: var(--orbyte-outline);
   --color-outline-variant: var(--orbyte-outline-variant);
-
-  /* Inverse */
   --color-inverse-surface: var(--orbyte-inverse-surface);
   --color-inverse-on-surface: var(--orbyte-inverse-on-surface);
   --color-inverse-primary: var(--orbyte-inverse-primary);
-
-  /* Semantic states */
   --color-success: var(--orbyte-success);
   --color-on-success: var(--orbyte-on-success);
   --color-success-container: var(--orbyte-success-container);
   --color-on-success-container: var(--orbyte-on-success-container);
-
   --color-warning: var(--orbyte-warning);
   --color-on-warning: var(--orbyte-on-warning);
   --color-warning-container: var(--orbyte-warning-container);
   --color-on-warning-container: var(--orbyte-on-warning-container);
-
   --color-info: var(--orbyte-info);
   --color-on-info: var(--orbyte-on-info);
   --color-info-container: var(--orbyte-info-container);
   --color-on-info-container: var(--orbyte-on-info-container);
-
   --color-error: var(--orbyte-error);
   --color-on-error: var(--orbyte-on-error);
   --color-error-container: var(--orbyte-error-container);
   --color-on-error-container: var(--orbyte-on-error-container);
+}
+
+@layer base {
+  * { @apply border-outline-variant; }
+  html { @apply min-h-full scroll-smooth font-sans antialiased; }
+  body { @apply min-h-screen bg-background text-on-background; }
+  h1, h2, h3, h4 { @apply font-display; }
+  button, a, input { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
