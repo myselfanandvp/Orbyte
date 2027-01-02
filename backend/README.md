@@ -1,0 +1,50 @@
+# Orbyte Backend
+
+Django REST Framework API for Orbyte's organization-scoped intelligence platform.
+
+## Stack
+Python 3.14+, Django 6.1, DRF, PostgreSQL, Simple JWT, credentialed CORS and CSRF protection.
+
+## Setup
+From repository root:
+```bash
+cp .env.example .env
+# Set a strong DJANGO_SECRET_KEY and POSTGRES_PASSWORD.
+docker compose up --build
+```
+Without Docker: `cd backend && uv sync && PYTHONPATH=src uv run python manage.py migrate && PYTHONPATH=src uv run python manage.py runserver`.
+
+## Browser authentication
+1. Call `GET /api/v1/auth/csrf/` and retain the `csrftoken` cookie.
+2. Send `X-CSRFToken` with POST requests to register, login, refresh and logout.
+3. Access and refresh JWTs are stored only in HttpOnly cookies; JavaScript cannot read them.
+4. Send requests with credentials enabled. Access lifetime is 10 minutes; refresh lifetime is 7 days with rotation and blacklist enabled.
+5. Logout blacklists the refresh token and clears both cookies.
+
+Production must use HTTPS, `JWT_COOKIE_SECURE=true`, exact CORS/CSRF origins, strict allowed hosts and a strong secret. Cross-site cookies require `SameSite=None; Secure`.
+
+## API
+- `GET /api/v1/health/`
+- `GET /api/v1/auth/csrf/`
+- `POST /api/v1/auth/register/` — create organization and first org admin atomically
+- `POST /api/v1/auth/login/`, `POST /api/v1/auth/refresh/`, `POST /api/v1/auth/logout/`
+- `GET/PATCH /api/v1/auth/me/`
+- `GET /api/v1/organizations/me/`
+- `GET/POST /api/v1/organizations/departments/`; `GET/PATCH/DELETE /api/v1/organizations/departments/{id}/`
+- `GET/POST /api/v1/directory/employees/`; `GET/PATCH/DELETE /api/v1/directory/employees/{id}/`
+- `GET/POST /api/v1/projects/`; `GET/PATCH/DELETE /api/v1/projects/{id}/`
+- `GET/POST /api/v1/knowledge/sources/`; `GET/PATCH/DELETE /api/v1/knowledge/sources/{id}/`
+
+Collection endpoints use page-number pagination (25 records per page). Business queries are scoped to the authenticated user's organization. Cross-tenant project, department, manager and employee references are rejected. Knowledge APIs currently manage source metadata only; file parsing, embeddings, vector retrieval, RAG, leave/workflow management and audit events remain future modules.
+
+## Checks
+```bash
+uv sync
+uv run python manage.py check
+uv run python manage.py makemigrations
+uv run python manage.py migrate
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest
+``
+Initial migrations for the current domain models are included. Review migration state with `uv run python manage.py makemigrations --check` before deployment.
