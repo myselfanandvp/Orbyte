@@ -5,7 +5,9 @@ creation_rules:
   - path_regex: secrets/.*\.env$
     age:
       - *key
-
+  - path_regex: env.yaml
+    age:
+      - *key
   # ENV secrets - project scope
   - path_regex: ^\.env$
     age:
