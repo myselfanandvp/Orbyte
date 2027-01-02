@@ -1,5 +1,16 @@
+"""Authentication and current-user endpoints."""
+
 from django.urls import path
-from .views import CSRFTokenView, LoginView, LogoutView, MeView, RefreshView, RegisterView
+
+from .views import (
+    CSRFTokenView,
+    LoginView,
+    LogoutView,
+    MeView,
+    RefreshView,
+    RegisterView,
+)
+
 urlpatterns = [
     path("csrf/", CSRFTokenView.as_view(), name="csrf-token"),
     path("register/", RegisterView.as_view(), name="register"),
