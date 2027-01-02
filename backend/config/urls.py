@@ -23,6 +23,6 @@ urlpatterns = [
     path("api/v1/directory/", include("apps.directory.urls")),
     path("api/v1/projects/", include("apps.projects.urls")),
     path("api/v1/knowledge/", include("apps.knowledge.urls")),
-    path("api/schema/", OpenAPISchemaView.as_view(), name="openapi-schema"),
-    path("api/docs/", SwaggerUIView.as_view(), name="swagger-ui"),
+    path("api/v1/schema/", OpenAPISchemaView.as_view(), name="openapi-schema"),
+    path("api/v1/docs/", SwaggerUIView.as_view(), name="swagger-ui"),
 ]
