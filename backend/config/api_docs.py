@@ -1,3 +1,5 @@
+"""OpenAPI schema generation and Swagger UI views."""
+
 from django.conf import settings
 from django.template.loader import render_to_string
 from rest_framework.permissions import AllowAny
@@ -5,8 +7,6 @@ from rest_framework.renderers import StaticHTMLRenderer
 from rest_framework.response import Response
 from rest_framework.schemas.openapi import SchemaGenerator
 from rest_framework.views import APIView
-
-from src.apps.accounts.authentication import CookieJWTAuthentication
 
 
 PUBLIC_PATHS = {
@@ -18,9 +18,47 @@ PUBLIC_PATHS = {
     "/api/v1/auth/logout/",
 }
 
+API_TAG_DESCRIPTIONS = {
+    "Service": "Service health and operational endpoints.",
+    "Authentication": "Registration, login, logout, CSRF and token lifecycle.",
+    "User": "The authenticated user's profile and account information.",
+    "Organization": "The current organization and its settings.",
+    "Department": "Organization department management.",
+    "Employee": "Organization employee directory management.",
+    "Project": "Project lifecycle and membership management.",
+    "Knowledge Source": "Knowledge source metadata and access management.",
+}
+
+HTTP_METHODS = {"get", "post", "put", "patch", "delete", "options", "head"}
+
+
+def get_operation_tag(path):
+    """Return the resource tag for an API path."""
+    if path == "/api/v1/health/":
+        return "Service"
+    if path == "/api/v1/auth/me/":
+        return "User"
+    if path.startswith("/api/v1/auth/"):
+        return "Authentication"
+    if path == "/api/v1/organizations/me/":
+        return "Organization"
+    if "/departments/" in path:
+        return "Department"
+    if path.startswith("/api/v1/organizations/"):
+        return "Organization"
+    if "/employees/" in path:
+        return "Employee"
+    if path.startswith("/api/v1/directory/"):
+        return "Employee"
+    if path.startswith("/api/v1/projects/"):
+        return "Project"
+    if path.startswith("/api/v1/knowledge/"):
+        return "Knowledge Source"
+    return "Other"
+
 
 class OrbyteSchemaGenerator(SchemaGenerator):
-    """Add Orbyte's HttpOnly cookie authentication to the generated OpenAPI schema."""
+    """Add cookie authentication and resource tags to the OpenAPI schema."""
 
     def get_schema(self, request=None, public=False):
         schema = super().get_schema(request=request, public=public)
@@ -37,12 +75,19 @@ class OrbyteSchemaGenerator(SchemaGenerator):
                 "The browser sends this HttpOnly cookie automatically."
             ),
         }
+        schema["tags"] = [
+            {"name": name, "description": description}
+            for name, description in API_TAG_DESCRIPTIONS.items()
+        ]
 
         for path, path_item in schema.get("paths", {}).items():
-            if path in PUBLIC_PATHS:
-                continue
-            for operation in path_item.values():
-                if isinstance(operation, dict):
+            tag = get_operation_tag(path)
+            for method, operation in path_item.items():
+                if method.lower() not in HTTP_METHODS or not isinstance(operation, dict):
+                    continue
+
+                operation["tags"] = [tag]
+                if path not in PUBLIC_PATHS:
                     operation["security"] = [{"cookieAuth": []}]
 
         return schema
