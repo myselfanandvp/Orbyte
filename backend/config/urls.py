@@ -1,12 +1,21 @@
-"""URL configuration for Orbyte."""
+from django.contrib import admin
+from django.urls import include, path
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from django.http import JsonResponse
-from django.urls import path
+class HealthCheckView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    def get(self, request):
+        return Response({"status": "ok", "service": "orbyte-api"})
 
-
-def health_check(_request) -> JsonResponse:
-    """Expose a lightweight liveness endpoint for local development."""
-    return JsonResponse({"status": "ok", "service": "orbyte-api"})
-
-
-urlpatterns = [path("api/v1/health/", health_check, name="health-check")]
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/v1/health/", HealthCheckView.as_view(), name="health-check"),
+    path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/organizations/", include("apps.organizations.urls")),
+    path("api/v1/directory/", include("apps.directory.urls")),
+    path("api/v1/projects/", include("apps.projects.urls")),
+    path("api/v1/knowledge/", include("apps.knowledge.urls")),
+]
