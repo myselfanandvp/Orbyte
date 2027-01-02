@@ -60,7 +60,9 @@ Production uses HTTPS, secure JWT cookies, exact CORS/CSRF origins, strict allow
 
 ## API endpoints
 
-All application endpoints are versioned under `/api/v1/`. Routes are composed in `config/api/v1/urls.py`; each domain application owns its resource routes in its own `urls.py`. This keeps the version entry point small while keeping model/resource routing close to its domain.
+All application endpoints are versioned under `/api/v1/`. Routes are composed in `config/api/v1/urls.py`; each domain application owns its resource routes in its own `urls.py`. Each app keeps its serializers, views, permissions and tests with its domain. Read-query construction belongs in `selectors.py`; multi-step business operations belong in `services.py`. These modules are introduced where the domain logic needs them rather than as empty boilerplate.
+
+Detail resources support partial updates with PATCH, not full replacement with PUT. This keeps the API contract explicit and avoids exposing a replacement operation that the application does not implement.
 
 ### Service
 

@@ -11,6 +11,8 @@ from rest_framework.views import APIView
 
 PUBLIC_PATHS = {
     "/api/v1/health/",
+    "/api/v1/schema/",
+    "/api/v1/docs/",
     "/api/v1/auth/csrf/",
     "/api/v1/auth/register/",
     "/api/v1/auth/login/",
@@ -18,7 +20,6 @@ PUBLIC_PATHS = {
     "/api/v1/auth/logout/",
 }
 
-# Tags follow Django app boundaries, not individual model names.
 API_TAG_DESCRIPTIONS = {
     "System": "Health checks and system-level endpoints.",
     "Accounts": "Authentication, session lifecycle and user account endpoints.",
@@ -40,8 +41,8 @@ API_APP_TAGS = (
 HTTP_METHODS = {"get", "post", "put", "patch", "delete", "options", "head"}
 
 
-def get_operation_tag(path):
-    """Resolve an endpoint's tag from its owning API/Django app."""
+def get_operation_tag(path: str) -> str:
+    """Resolve an endpoint's OpenAPI tag from its owning Django app."""
     for prefix, tag in API_APP_TAGS:
         if path.startswith(prefix):
             return tag
@@ -56,8 +57,10 @@ class OrbyteSchemaGenerator(SchemaGenerator):
         if schema is None:
             return None
 
-        components = schema.setdefault("components", {})
-        components.setdefault("securitySchemes", {})["cookieAuth"] = {
+        security_schemes = schema.setdefault("components", {}).setdefault(
+            "securitySchemes", {}
+        )
+        security_schemes["cookieAuth"] = {
             "type": "apiKey",
             "in": "cookie",
             "name": settings.JWT_ACCESS_COOKIE,

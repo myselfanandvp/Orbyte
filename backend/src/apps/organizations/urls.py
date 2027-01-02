@@ -9,11 +9,12 @@ from .views import (
 )
 
 urlpatterns = [
-    # Organization resource
     path("me/", OrganizationDetailView.as_view(), name="organization-me"),
-
-    # Department resource
-    path("departments/", DepartmentListCreateView.as_view(), name="department-list-create"),
+    path(
+        "departments/",
+        DepartmentListCreateView.as_view(),
+        name="department-list-create",
+    ),
     path(
         "departments/<int:pk>/",
         DepartmentDetailView.as_view(),
