@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.schemas.openapi import SchemaGenerator
 from rest_framework.views import APIView
 
-from apps.accounts.authentication import CookieJWTAuthentication
+from src.apps.accounts.authentication import CookieJWTAuthentication
 
 
 PUBLIC_PATHS = {

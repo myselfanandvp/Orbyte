@@ -1,33 +1,63 @@
 """Django settings for Orbyte."""
 
-import os
 from datetime import timedelta
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
 from sopsy import Sops
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = BASE_DIR.parent
+SECRETS_FILE = PROJECT_ROOT / "env.yaml"
 
-SECRETS_FILE = BASE_DIR / "../../env.yaml"
+if not SECRETS_FILE.is_file():
+    raise ImproperlyConfigured(
+        f"Encrypted configuration file not found: {SECRETS_FILE}"
+    )
 
-SECRETS = Sops(str(SECRETS_FILE.resolve()))
-
-SECRETS_VALUES = SECRETS.decrypt()
-
-SECRET_KEY = SECRETS_VALUES["DJANGO_SECRET_KEY"]
-
-DEBUG = SECRETS_VALUES["DJANGO_DEBUG"]
-
-if not SECRET_KEY and not DEBUG:
-    raise RuntimeError("DJANGO_SECRET_KEY must be configured when DEBUG is disabled.")
-SECRET_KEY = SECRET_KEY or "django-insecure-local-development-only-change-before-deployment"
-
-
-def csv_env(name, default=""):
-    return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
+try:
+    SECRETS_VALUES = Sops(str(SECRETS_FILE)).decrypt()
+except Exception as exc:
+    raise ImproperlyConfigured(
+        "Unable to decrypt env.yaml. Check that your SOPS age identity is available."
+    ) from exc
 
 
-ALLOWED_HOSTS = csv_env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend")
+def secret_value(name: str, default: str | None = None) -> str | None:
+    """Read a value from the decrypted SOPS configuration."""
+    value = SECRETS_VALUES.get(name, default)
+    if value is None:
+        return None
+    return str(value).strip()
+
+
+def secret_bool(name: str, default: bool = False) -> bool:
+    """Parse a boolean configuration value without relying on string truthiness."""
+    value = secret_value(name)
+    if value is None:
+        return default
+    normalized = value.lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise ImproperlyConfigured(f"{name} must be a valid boolean value.")
+
+
+def secret_csv(name: str, default: str = "") -> list[str]:
+    """Read a comma-separated setting from the decrypted SOPS configuration."""
+    value = secret_value(name, default) or ""
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+SECRET_KEY = secret_value("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY is missing from env.yaml.")
+
+DEBUG = secret_bool("DJANGO_DEBUG")
+
+ALLOWED_HOSTS = secret_csv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -44,6 +74,7 @@ INSTALLED_APPS = [
     "src.apps.projects",
     "src.apps.knowledge",
 ]
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -54,7 +85,9 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
 ROOT_URLCONF = "config.urls"
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -70,15 +103,17 @@ TEMPLATES = [
         },
     }
 ]
+
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
-# SQLite keeps local development self-contained. The database file is ignored by Git.
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
     }
 }
+
 AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -87,8 +122,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.CookieJWTAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "src.apps.accounts.authentication.CookieJWTAuthentication"
+    ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
@@ -99,6 +137,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
 }
+
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=10),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
@@ -107,36 +146,39 @@ SIMPLE_JWT = {
     "AUTH_HEADER_TYPES": ("Bearer",),
     "UPDATE_LAST_LOGIN": True,
 }
-JWT_ACCESS_COOKIE = os.environ.get("JWT_ACCESS_COOKIE", "orbyte_access")
-JWT_REFRESH_COOKIE = os.environ.get("JWT_REFRESH_COOKIE", "orbyte_refresh")
-JWT_COOKIE_SECURE = os.environ.get("JWT_COOKIE_SECURE", str(not DEBUG)).lower() in {
-    "1",
-    "true",
-    "yes",
-}
-JWT_COOKIE_SAMESITE = os.environ.get("JWT_COOKIE_SAMESITE", "Lax")
-JWT_COOKIE_DOMAIN = os.environ.get("JWT_COOKIE_DOMAIN") or None
+
+JWT_ACCESS_COOKIE = secret_value("JWT_ACCESS_COOKIE", "orbyte_access")
+JWT_REFRESH_COOKIE = secret_value("JWT_REFRESH_COOKIE", "orbyte_refresh")
+JWT_COOKIE_SECURE = secret_bool("JWT_COOKIE_SECURE", default=not DEBUG)
+JWT_COOKIE_SAMESITE = secret_value("JWT_COOKIE_SAMESITE", "Lax")
+JWT_COOKIE_DOMAIN = secret_value("JWT_COOKIE_DOMAIN") or None
 JWT_COOKIE_PATH = "/api/v1/"
-CORS_ALLOWED_ORIGINS = csv_env("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
+
+CORS_ALLOWED_ORIGINS = secret_csv("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
 CORS_ALLOW_CREDENTIALS = True
-CSRF_TRUSTED_ORIGINS = csv_env("CSRF_TRUSTED_ORIGINS", "http://localhost:5173")
+CSRF_TRUSTED_ORIGINS = secret_csv("CSRF_TRUSTED_ORIGINS", "http://localhost:5173")
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SECURE = JWT_COOKIE_SECURE
 CSRF_COOKIE_SAMESITE = JWT_COOKIE_SAMESITE
+
 SESSION_COOKIE_SECURE = JWT_COOKIE_SECURE
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = JWT_COOKIE_SAMESITE
+
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
+
 if not DEBUG:
-    SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "true").lower() == "true"
-    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31_536_000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
+
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
+
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

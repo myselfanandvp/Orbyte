@@ -461,19 +461,17 @@ orbyte/
 
 ### Backend
 
+The backend reads its configuration from the encrypted repository-root `env.yaml` file. Ensure your SOPS age identity is available to the process before running Django. If your age key is stored outside the default location, set `SOPS_AGE_KEY_FILE` to its local path. Never commit the private age key or create a plaintext `.env` copy.
+
 ```bash
-cp .env.example .env
 cd backend
-uv lock
 uv sync
-set -a
-source ../.env
-set +a
-PYTHONPATH=src uv run python manage.py migrate
-PYTHONPATH=src uv run python manage.py runserver
+uv run python manage.py check
+uv run python manage.py migrate
+uv run python manage.py runserver
 ```
 
-The backend uses SQLite by default. Its database is created at `backend/db.sqlite3` and is ignored by Git.
+The backend uses SQLite by default. Its database is created at `backend/db.sqlite3` and is ignored by Git. `env.example.yaml` is an example only and is not loaded by Django.
 
 ### Frontend
 
