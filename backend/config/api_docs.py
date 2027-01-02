@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.template.loader import render_to_string
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.renderers import StaticHTMLRenderer
 from rest_framework.response import Response
 from rest_framework.schemas.openapi import SchemaGenerator
@@ -49,10 +49,10 @@ class OrbyteSchemaGenerator(SchemaGenerator):
 
 
 class OpenAPISchemaView(APIView):
-    """Return OpenAPI schema to authenticated users."""
+    """Return the OpenAPI schema without requiring an authenticated session."""
 
-    authentication_classes = [CookieJWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     def get(self, request):
         generator = OrbyteSchemaGenerator(
@@ -64,10 +64,10 @@ class OpenAPISchemaView(APIView):
 
 
 class SwaggerUIView(APIView):
-    """Serve Swagger UI to authenticated users."""
+    """Serve Swagger UI without requiring an authenticated session."""
 
-    authentication_classes = [CookieJWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    authentication_classes = []
+    permission_classes = [AllowAny]
     renderer_classes = [StaticHTMLRenderer]
 
     def get(self, request):
