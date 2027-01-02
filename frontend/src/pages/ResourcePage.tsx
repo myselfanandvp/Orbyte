@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAppDispatch } from "@/app/hooks";
-import { loadDashboard } from "@/features/dashboard/store/dashboardSlice";
+import { loadDashboard, type ResourceItem } from "@/features/dashboard";
 import { useAppSelector } from "@/app/hooks";
-import type { ResourceItem } from "@/features/dashboard/services/dashboardService";
 import { Icon } from "@/shared/components/Icon";
 
 const resourceConfig = {
