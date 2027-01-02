@@ -7,6 +7,13 @@
       "source": "MengTo/Skills",
       "sourceType": "github"
     },
+    "django": {
+      "commit": "6f4c6b9018a469d5dcab59384f3558cb7f9296e5",
+      "computedHash": "49964eff114322aeeaaa4236b3b88dff5a91d486f83ce788c0a8855068d2e48a",
+      "skillPath": "skills/django/SKILL.md",
+      "source": "Angleflisucceed/django-celery-async-ops",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
