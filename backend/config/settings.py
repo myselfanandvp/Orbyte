@@ -10,8 +10,10 @@ if not SECRET_KEY and not DEBUG:
     raise RuntimeError("DJANGO_SECRET_KEY must be configured when DEBUG is disabled.")
 SECRET_KEY = SECRET_KEY or "django-insecure-local-development-only-change-before-deployment"
 
+
 def csv_env(name, default=""):
     return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
+
 
 ALLOWED_HOSTS = csv_env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend")
 INSTALLED_APPS = [
@@ -27,7 +29,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware", "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
-TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "DIRS": [],
+TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "DIRS": [BASE_DIR / "templates"],
     "APP_DIRS": True, "OPTIONS": {"context_processors": [
         "django.template.context_processors.debug", "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]}}]
