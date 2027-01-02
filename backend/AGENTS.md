@@ -1,6 +1,6 @@
 # Backend AGENTS.md (`/backend`)
 
-Backend service built with **Python, Django, Django REST Framework (DRF), and PostgreSQL**, managed with **`uv`** and linted/formatted with **`ruff`**.
+Backend service built with **Python, Django, Django REST Framework (DRF), and SQLite**, managed with **`uv`** and linted/formatted with **`ruff`**.
 
 ## Scope Note
 
