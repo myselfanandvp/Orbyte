@@ -14,13 +14,12 @@ Orbyte is an AI-powered Organizational Intelligence Platform.
 
 Visual direction:
 
-- Corporate, modern, and minimal.
-- Inspired by Notion's clarity, Linear's interaction density, and Stripe's operational precision.
-- Consistent `1px` borders and restrained tonal surfaces.
-- High information density without visual clutter.
-- Predictable, accessible, and responsive interactions.
-
-Avoid neon effects, decorative gradients, heavy shadows, glassmorphism, and generic AI-dashboard styling.
+- Premium, modern, and confident, with a dark-first workspace and a clear information hierarchy.
+- Use the supplied Luman visual reference for a deep charcoal/forest foundation, luminous emerald and teal accents, soft atmospheric gradients, and refined dashboard surfaces.
+- Use Bridge Money as inspiration for expressive typography, editorial hero composition, generous spacing, clear section transitions, and restrained motion; do not copy its branding, content, or assets.
+- Keep the application operational and information-dense: subtle borders, layered surfaces, compact navigation, and readable data tables.
+- Gradients and glow effects are permitted only as centralized design tokens and should support hierarchy rather than decorate every component.
+- Predictable, accessible, responsive interactions remain mandatory.
 
 ---
 
@@ -30,8 +29,8 @@ Avoid neon effects, decorative gradients, heavy shadows, glassmorphism, and gene
 
 `src/index.css` is the exclusive source of truth for all project colors.
 
-- Never define, duplicate, override, or modify color values elsewhere.
-- Never introduce arbitrary hexadecimal, RGB, HSL, OKLCH, or named colors.
+- Never define, duplicate, override, or modify color values outside this file.
+- Never introduce arbitrary hexadecimal, RGB, HSL, OKLCH, or named colors in components or feature styles.
 - Never use default Tailwind palette colors such as `blue-500`, `slate-700`, or `gray-200`.
 - Never use inline color styles or component-specific color definitions.
 - Never create additional color variables in component stylesheets.
@@ -41,7 +40,7 @@ Avoid neon effects, decorative gradients, heavy shadows, glassmorphism, and gene
 
 ### Change protection
 
-Do not modify `src/index.css` color definitions without explicit user permission.
+Color definitions in `src/index.css` have been updated for the approved emerald/teal visual direction. Treat those tokens as the single source of truth for all future work.
 
 This restriction applies to:
 
@@ -244,7 +243,7 @@ Before changing frontend code:
 
 ### Non-negotiable rules
 
-- Never modify color definitions in `src/index.css` without explicit user permission.
+- Do not modify color definitions in `src/index.css` unless the user explicitly approves a palette change.
 - Never introduce colors outside the existing `src/index.css` palette anywhere in the project.
 - Never duplicate the color palette in other files.
 - Never invent missing design tokens.
