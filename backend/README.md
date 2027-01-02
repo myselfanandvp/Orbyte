@@ -14,6 +14,14 @@ docker compose up --build
 ```
 Without Docker: `cd backend && uv sync && PYTHONPATH=src uv run python manage.py migrate && PYTHONPATH=src uv run python manage.py runserver`.
 
+## API documentation
+- Swagger UI: `/api/v1/docs/`
+- OpenAPI schema: `/api/v1/schema/`
+
+Both endpoints require an authenticated user. Sign in through the API first so the browser has the HttpOnly access cookie. Keep the documentation page on the same origin as the API. Swagger UI loads its interface assets from jsDelivr, so the browser needs internet access for those assets.
+
+The generated schema documents Orbyte's access cookie as `cookieAuth`. Swagger UI sends browser cookies automatically and adds the CSRF header for unsafe requests. The access cookie is HttpOnly; do not copy JWT values into Swagger UI or expose them in browser storage.
+
 ## Browser authentication
 1. Call `GET /api/v1/auth/csrf/` and retain the `csrftoken` cookie.
 2. Send `X-CSRFToken` with POST requests to register, login, refresh and logout.
@@ -46,5 +54,5 @@ uv run python manage.py migrate
 uv run ruff check .
 uv run ruff format --check .
 uv run pytest
-``
+```
 Initial migrations for the current domain models are included. Review migration state with `uv run python manage.py makemigrations --check` before deployment.
