@@ -9,8 +9,9 @@ Apply this skill to every frontend implementation in Orbyte.
 
 ## Required reading
 1. Read root AGENTS.md, frontend/AGENTS.md, and frontend/DESIGN.md.
-2. Inspect frontend/src/index.css and canonical component references before composing UI.
-3. Inspect backend API URLs, serializers, authentication views, cookie settings, and CSRF behavior before wiring endpoints. Never infer an endpoint contract from its name.
+2. Read `.agents/skills/orbyte-crm-ui-design/SKILL.md` for any dashboard, workspace, CRM, or data-heavy UI task.
+3. Inspect frontend/src/index.css and canonical component references before composing UI.
+4. Inspect backend API URLs, serializers, authentication views, cookie settings, and CSRF behavior before wiring endpoints. Never infer an endpoint contract from its name.
 
 ## Stack and architecture
 - React 19, TypeScript strict mode, Vite, Tailwind CSS v4.
@@ -32,15 +33,16 @@ Apply this skill to every frontend implementation in Orbyte.
 ## Styling and design
 - Tailwind utility classes only. No vanilla CSS, ad-hoc stylesheets, inline style objects, CSS modules, or per-page color literals.
 - Use semantic Tailwind tokens exposed by the design system. Never hardcode colors in JSX or components.
-- frontend/DESIGN.md and src/index.css are authoritative. Do not alter token definitions without explicit user approval.
+- frontend/DESIGN.md and src/index.css are authoritative. Do not alter color token definitions without explicit user approval.
+- Approved typography is Inter for display and interface text, with Source Code Pro limited to technical metadata. Keep font loading and Tailwind font mappings centralized in src/index.css.
+- Preserve Orbyte's existing emerald/teal brand palette and light/dark mappings. Do not adopt reference-site colors.
 - If an approved design direction requires new palette tokens, centralize them in the design-token source and map them through Tailwind once; never duplicate palette values across pages.
-- Follow existing font, spacing, radius, component, and responsive conventions unless an approved design-system update changes them.
 - Use purposeful motion, animate transform/opacity, and respect prefers-reduced-motion. Do not add animation dependencies without approval.
 - Use semantic HTML, keyboard support, visible focus, accessible labels, and WCAG 2.2 AA contrast.
 
 ## Quality gates
 - Every data view handles loading, empty, error, and success states.
 - Add tests for reducers, API boundary behavior, authentication edge cases, and key user flows.
-- Run npx oxlint, npx tsc --noEmit, npm run build, and relevant tests.
+- Run npm ci, npx oxlint, npx tsc --noEmit, npm run build, and relevant tests when the environment permits.
 - Report checks actually executed; never claim unrun checks passed.
 - Review final diff for hardcoded colors, vanilla CSS, token duplication, secret leakage, and API contract mismatches.

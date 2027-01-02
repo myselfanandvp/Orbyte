@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -106,8 +106,8 @@
 }
 
 @theme inline {
-  --font-display: "Wix Madefor Display", sans-serif;
-  --font-sans: "Instrument Sans", sans-serif;
+  --font-display: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
   --font-mono: "Source Code Pro", monospace;
   --background-image-brand-glow: var(--orbyte-brand-glow);
   --color-primary: var(--orbyte-primary);
