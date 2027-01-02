@@ -6,22 +6,26 @@ Django REST Framework API for Orbyte's organization-scoped intelligence platform
 
 Python 3.14+, Django 6.1, Django REST Framework, SQLite for local development, Simple JWT, credentialed CORS and CSRF protection.
 
+## Configuration
+
+The backend reads all Django environment values from the encrypted repository-root `env.yaml` file through `sopsy`. The application does not load `.env` files or use `env.example.yaml` as runtime configuration.
+
+Before starting Django, make sure your SOPS age identity is available to the process. By default, SOPS-compatible tooling looks for the age key in its standard location; set `SOPS_AGE_KEY_FILE` if your key is stored elsewhere. Never put the private age key in this repository.
+
+Do not decrypt the file into a plaintext `.env` file. Keep `env.yaml` encrypted and unchanged.
+
 ## Setup
 
-Prerequisites: Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+Prerequisites: Python 3.14+, [uv](https://docs.astral.sh/uv/), and access to the age identity that can decrypt `env.yaml`.
 
 From the repository root:
 
 ```bash
-cp .env.example .env
 cd backend
-uv lock
 uv sync
-set -a
-source ../.env
-set +a
-PYTHONPATH=src uv run python manage.py migrate
-PYTHONPATH=src uv run python manage.py runserver
+uv run python manage.py check
+uv run python manage.py migrate
+uv run python manage.py runserver
 ```
 
 The SQLite database is created automatically at `backend/db.sqlite3`. It is local development data and is ignored by Git. No database server or container is required.
@@ -54,7 +58,7 @@ The generated schema documents Orbyte's access cookie as `cookieAuth`. Swagger U
 4. Send requests with credentials enabled. Access lifetime is 10 minutes; refresh lifetime is 7 days with rotation and blacklist enabled.
 5. Logout blacklists the refresh token and clears both cookies.
 
-Production must use HTTPS, `JWT_COOKIE_SECURE=true`, exact CORS/CSRF origins, strict allowed hosts and a strong secret. SQLite is intended for local development; choose and configure a production database before deployment.
+Production uses HTTPS, secure JWT cookies, exact CORS/CSRF origins, strict allowed hosts and a strong secret. SQLite is intended for local development; choose and configure a production database before deployment.
 
 ## API
 

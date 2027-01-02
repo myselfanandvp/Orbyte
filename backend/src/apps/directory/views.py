@@ -2,7 +2,7 @@ from django.db import transaction
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
-from apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
+from src.apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
 from .creation import EmployeeCreateSerializer
 from .models import EmployeeProfile
 from .serializers import EmployeeSerializer
@@ -13,7 +13,9 @@ class EmployeeListCreateView(generics.ListCreateAPIView):
     def get_queryset(self):
         return EmployeeProfile.objects.filter(organization_id=self.request.user.organization_id).select_related("user", "department", "manager")
     def get_serializer_class(self):
-        if self.request.method == "POST":
+        # DRF's schema generator may inspect the view without an HTTP request.
+        method = getattr(getattr(self, "request", None), "method", None)
+        if method == "POST":
             return EmployeeCreateSerializer
         return EmployeeSerializer
     def get_permissions(self):

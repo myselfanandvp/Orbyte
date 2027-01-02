@@ -18,11 +18,11 @@ class HealthCheckView(APIView):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/health/", HealthCheckView.as_view(), name="health-check"),
-    path("api/v1/auth/", include("apps.accounts.urls")),
-    path("api/v1/organizations/", include("apps.organizations.urls")),
-    path("api/v1/directory/", include("apps.directory.urls")),
-    path("api/v1/projects/", include("apps.projects.urls")),
-    path("api/v1/knowledge/", include("apps.knowledge.urls")),
+    path("api/v1/auth/", include("src.apps.accounts.urls")),
+    path("api/v1/organizations/", include("src.apps.organizations.urls")),
+    path("api/v1/directory/", include("src.apps.directory.urls")),
+    path("api/v1/projects/", include("src.apps.projects.urls")),
+    path("api/v1/knowledge/", include("src.apps.knowledge.urls")),
     path("api/v1/schema/", OpenAPISchemaView.as_view(), name="openapi-schema"),
     path("api/v1/docs/", SwaggerUIView.as_view(), name="swagger-ui"),
 ]

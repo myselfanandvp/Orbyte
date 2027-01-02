@@ -1,8 +1,8 @@
 from django.test import TestCase
 from rest_framework.test import APIClient
-from apps.accounts.models import User
-from apps.directory.models import EmployeeProfile
-from apps.organizations.models import Organization
+from src.apps.accounts.models import User
+from src.apps.directory.models import EmployeeProfile
+from src.apps.organizations.models import Organization
 
 class EmployeeTenantIsolationTests(TestCase):
     def test_employee_list_never_returns_another_organizations_profiles(self):
