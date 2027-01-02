@@ -3,7 +3,7 @@ from rest_framework.test import APIClient
 
 from src.apps.accounts.models import User
 
-from .models import Department, Organization
+from ..models import Department, Organization
 
 
 class DepartmentHttpMethodTests(TestCase):

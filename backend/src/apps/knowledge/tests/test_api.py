@@ -86,7 +86,7 @@ class KnowledgeSourceHttpMethodTests(TestCase):
             slug="private-project",
             owner=self.user,
         )
-        KnowledgeSource.objects.create(
+        hidden_source = KnowledgeSource.objects.create(
             organization=self.organization,
             project=hidden_project,
             title="Private source",
@@ -100,7 +100,4 @@ class KnowledgeSourceHttpMethodTests(TestCase):
         returned_ids = {item["id"] for item in response.data["results"]}
         self.assertEqual(response.status_code, 200)
         self.assertIn(visible_source.pk, returned_ids)
-        self.assertNotIn(
-            KnowledgeSource.objects.get(title="Private source").pk,
-            returned_ids,
-        )
+        self.assertNotIn(hidden_source.pk, returned_ids)

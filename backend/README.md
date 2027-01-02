@@ -51,7 +51,7 @@ The documentation endpoints are intentionally public so developers can inspect t
 ## Browser authentication
 
 1. Call `GET /api/v1/auth/csrf/` and retain the `csrftoken` cookie.
-2. Send `X-CSRFToken` with POST requests to register, login, refresh and logout.
+2. Send `X-CSRFToken` with every unsafe request (POST, PATCH and DELETE), including register, login, refresh and logout.
 3. Access and refresh JWTs are stored only in HttpOnly cookies; JavaScript cannot read them.
 4. Send requests with credentials enabled. Access lifetime is 10 minutes; refresh lifetime is 7 days with rotation and blacklist enabled.
 5. Logout blacklists the refresh token and clears both cookies.

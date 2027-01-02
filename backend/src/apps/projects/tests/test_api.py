@@ -4,7 +4,7 @@ from rest_framework.test import APIClient
 from src.apps.accounts.models import User
 from src.apps.organizations.models import Organization
 
-from .models import Project
+from ..models import Project
 
 
 class ProjectHttpMethodTests(TestCase):

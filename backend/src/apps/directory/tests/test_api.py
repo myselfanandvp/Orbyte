@@ -22,14 +22,8 @@ class EmployeeTenantIsolationTests(TestCase):
             email="staff@southstar.example",
             organization=second_org,
         )
-        EmployeeProfile.objects.create(
-            user=first_employee,
-            organization=first_org,
-        )
-        EmployeeProfile.objects.create(
-            user=second_employee,
-            organization=second_org,
-        )
+        EmployeeProfile.objects.create(user=first_employee, organization=first_org)
+        EmployeeProfile.objects.create(user=second_employee, organization=second_org)
 
         client = APIClient()
         client.force_authenticate(user=current_user)
@@ -78,3 +72,15 @@ class EmployeeHttpMethodTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 405)
+
+    def test_employee_delete_deactivates_the_user(self):
+        response = self.client.delete(
+            f"/api/v1/directory/employees/{self.profile.pk}/"
+        )
+
+        self.assertEqual(response.status_code, 204)
+        self.employee.refresh_from_db()
+        self.assertFalse(self.employee.is_active)
+        self.assertFalse(
+            EmployeeProfile.objects.filter(pk=self.profile.pk).exists()
+        )
