@@ -307,13 +307,13 @@ The technology stack must reflect the actual implementation in the repository.
 
 | Component | Technology | Responsibility |
 |---|---|---|
-| Frontend | To be documented | User interface and interaction |
-| Backend | To be documented | Application logic and APIs |
-| Database | To be documented | Persistent application data |
+| Frontend | React, TypeScript, Vite | User interface and interaction |
+| Backend | Python, Django, Django REST Framework | Application logic and APIs |
+| Database | SQLite (local development) | Local application data |
 | AI / LLM | To be documented | Natural-language generation |
 | Embedding Model | To be documented | Semantic representation |
 | Vector Storage | To be documented | Semantic knowledge retrieval |
-| Authentication | To be documented | Identity and access management |
+| Authentication | Simple JWT with HttpOnly cookies | Identity and access management |
 | Document Processing | To be documented | Content extraction and preparation |
 | Deployment | To be documented | Application hosting and infrastructure |
 
@@ -444,7 +444,6 @@ orbyte/
 │
 ├── infrastructure/
 ├── documentation/
-├── docker-compose.yml
 └── README.md
 ```
 
@@ -454,22 +453,43 @@ orbyte/
 
 ## 11. Getting Started
 
-Setup instructions will be added once the development environment and technology stack are finalized.
+### Prerequisites
 
-The completed guide should include:
+- Python 3.14+
+- [uv](https://docs.astral.sh/uv/)
+- Node.js 22+ and npm
 
-- Prerequisites.
-- Repository installation.
-- Environment variable configuration.
-- Database setup and migrations.
-- AI provider configuration.
-- Embedding and vector storage setup.
-- Backend startup.
-- Frontend startup.
-- Test execution.
-- Development troubleshooting.
+### Backend
 
-Never commit production credentials, API keys, database passwords, or private configuration files.
+```bash
+cp .env.example .env
+cd backend
+uv lock
+uv sync
+set -a
+source ../.env
+set +a
+PYTHONPATH=src uv run python manage.py migrate
+PYTHONPATH=src uv run python manage.py runserver
+```
+
+The backend uses SQLite by default. Its database is created at `backend/db.sqlite3` and is ignored by Git.
+
+### Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000/api/v1/
+- Swagger UI: http://localhost:8000/api/v1/docs/
+
+SQLite is for local development. Select and configure a production database before deployment. Never commit secrets or local database files.
 
 ---
 
@@ -546,13 +566,8 @@ The goal is to build an intelligent organizational layer that helps people under
 **Orbyte — Your organization, connected.**
 
 
-## Docker Development
+## Local Development
 
-Orbyte includes a Docker Compose development environment for the React/Vite frontend, Django REST backend, and PostgreSQL database.
+The development stack runs directly on your machine: Django uses SQLite and the React/Vite frontend runs with the Node.js development server. No Docker Engine, Compose, or database service is required.
 
-    cp .env.example .env
-    docker compose up --build --watch
-
-The frontend uses Compose Watch for source synchronization, the backend source is bind-mounted into its container, and PostgreSQL data is stored in the persistent named volume orbyte_postgres_data.
-
-See [docs/development/DOCKER.md](docs/development/DOCKER.md) for prerequisites, environment configuration, development workflows, and database persistence details.
+See [docs/development/LOCAL.md](docs/development/LOCAL.md) for setup and common commands.

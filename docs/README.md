@@ -17,6 +17,8 @@ This is the persistent documentation structure for Orbyte, an AI-Powered Organiz
 - [PLANNING/ROADMAP.md](planning/ROADMAP.md) — High-level roadmap
 - [DECISIONS/README.md](decisions/README.md) — Architecture decision records
 
+- [Local Development](development/LOCAL.md) — Run the backend with SQLite and the frontend without containers
+
 ## Token-Efficient Loading
 
 For ordinary coding tasks, read in this order:

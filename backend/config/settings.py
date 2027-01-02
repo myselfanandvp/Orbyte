@@ -35,11 +35,13 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "DIR
         "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]}}]
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
-DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql",
-    "NAME": os.environ.get("DB_NAME", "orbyte"), "USER": os.environ.get("DB_USER", "orbyte"),
-    "PASSWORD": os.environ.get("DB_PASSWORD", "orbyte_dev_password"),
-    "HOST": os.environ.get("DB_HOST", "localhost"), "PORT": os.environ.get("DB_PORT", "5432"),
-    "CONN_MAX_AGE": 60, "CONN_HEALTH_CHECKS": True}}
+# SQLite keeps local development self-contained. The database file is ignored by Git.
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": os.environ.get("SQLITE_NAME", str(BASE_DIR / "db.sqlite3")),
+    }
+}
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

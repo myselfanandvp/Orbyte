@@ -3,18 +3,42 @@
 Django REST Framework API for Orbyte's organization-scoped intelligence platform.
 
 ## Stack
-Python 3.14+, Django 6.1, DRF, PostgreSQL, Simple JWT, credentialed CORS and CSRF protection.
+
+Python 3.14+, Django 6.1, Django REST Framework, SQLite for local development, Simple JWT, credentialed CORS and CSRF protection.
 
 ## Setup
-From repository root:
+
+Prerequisites: Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+
+From the repository root:
+
 ```bash
 cp .env.example .env
-# Set a strong DJANGO_SECRET_KEY and POSTGRES_PASSWORD.
-docker compose up --build
+cd backend
+uv lock
+uv sync
+set -a
+source ../.env
+set +a
+PYTHONPATH=src uv run python manage.py migrate
+PYTHONPATH=src uv run python manage.py runserver
 ```
-Without Docker: `cd backend && uv sync && PYTHONPATH=src uv run python manage.py migrate && PYTHONPATH=src uv run python manage.py runserver`.
+
+The SQLite database is created automatically at `backend/db.sqlite3`. It is local development data and is ignored by Git. No database server or container is required.
+
+Run the frontend separately:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+Backend: `http://localhost:8000/api/v1/`
 
 ## API documentation
+
 - Swagger UI: `/api/v1/docs/`
 - OpenAPI schema: `/api/v1/schema/`
 
@@ -23,15 +47,17 @@ Both endpoints require an authenticated user. Sign in through the API first so t
 The generated schema documents Orbyte's access cookie as `cookieAuth`. Swagger UI sends browser cookies automatically and adds the CSRF header for unsafe requests. The access cookie is HttpOnly; do not copy JWT values into Swagger UI or expose them in browser storage.
 
 ## Browser authentication
+
 1. Call `GET /api/v1/auth/csrf/` and retain the `csrftoken` cookie.
 2. Send `X-CSRFToken` with POST requests to register, login, refresh and logout.
 3. Access and refresh JWTs are stored only in HttpOnly cookies; JavaScript cannot read them.
 4. Send requests with credentials enabled. Access lifetime is 10 minutes; refresh lifetime is 7 days with rotation and blacklist enabled.
 5. Logout blacklists the refresh token and clears both cookies.
 
-Production must use HTTPS, `JWT_COOKIE_SECURE=true`, exact CORS/CSRF origins, strict allowed hosts and a strong secret. Cross-site cookies require `SameSite=None; Secure`.
+Production must use HTTPS, `JWT_COOKIE_SECURE=true`, exact CORS/CSRF origins, strict allowed hosts and a strong secret. SQLite is intended for local development; choose and configure a production database before deployment.
 
 ## API
+
 - `GET /api/v1/health/`
 - `GET /api/v1/auth/csrf/`
 - `POST /api/v1/auth/register/` — create organization and first org admin atomically
@@ -46,13 +72,13 @@ Production must use HTTPS, `JWT_COOKIE_SECURE=true`, exact CORS/CSRF origins, st
 Collection endpoints use page-number pagination (25 records per page). Business queries are scoped to the authenticated user's organization. Cross-tenant project, department, manager and employee references are rejected. Knowledge APIs currently manage source metadata only; file parsing, embeddings, vector retrieval, RAG, leave/workflow management and audit events remain future modules.
 
 ## Checks
+
 ```bash
-uv sync
 uv run python manage.py check
-uv run python manage.py makemigrations
-uv run python manage.py migrate
+uv run python manage.py makemigrations --check
 uv run ruff check .
 uv run ruff format --check .
 uv run pytest
 ```
-Initial migrations for the current domain models are included. Review migration state with `uv run python manage.py makemigrations --check` before deployment.
+
+Initial migrations for the current domain models are included.
