@@ -13,7 +13,9 @@ class EmployeeListCreateView(generics.ListCreateAPIView):
     def get_queryset(self):
         return EmployeeProfile.objects.filter(organization_id=self.request.user.organization_id).select_related("user", "department", "manager")
     def get_serializer_class(self):
-        if self.request.method == "POST":
+        # DRF's schema generator may inspect the view without an HTTP request.
+        method = getattr(getattr(self, "request", None), "method", None)
+        if method == "POST":
             return EmployeeCreateSerializer
         return EmployeeSerializer
     def get_permissions(self):
