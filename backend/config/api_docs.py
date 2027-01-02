@@ -18,47 +18,38 @@ PUBLIC_PATHS = {
     "/api/v1/auth/logout/",
 }
 
+# Tags follow Django app boundaries, not individual model names.
 API_TAG_DESCRIPTIONS = {
-    "Service": "Service health and operational endpoints.",
-    "Authentication": "Registration, login, logout, CSRF and token lifecycle.",
-    "User": "The authenticated user's profile and account information.",
-    "Organization": "The current organization and its settings.",
-    "Department": "Organization department management.",
-    "Employee": "Organization employee directory management.",
-    "Project": "Project lifecycle and membership management.",
-    "Knowledge Source": "Knowledge source metadata and access management.",
+    "System": "Health checks and system-level endpoints.",
+    "Accounts": "Authentication, session lifecycle and user account endpoints.",
+    "Organizations": "Organization and department management.",
+    "Directory": "Employee directory management.",
+    "Projects": "Project management.",
+    "Knowledge": "Knowledge source management.",
 }
+
+API_APP_TAGS = (
+    ("/api/v1/health/", "System"),
+    ("/api/v1/auth/", "Accounts"),
+    ("/api/v1/organizations/", "Organizations"),
+    ("/api/v1/directory/", "Directory"),
+    ("/api/v1/projects/", "Projects"),
+    ("/api/v1/knowledge/", "Knowledge"),
+)
 
 HTTP_METHODS = {"get", "post", "put", "patch", "delete", "options", "head"}
 
 
 def get_operation_tag(path):
-    """Return the resource tag for an API path."""
-    if path == "/api/v1/health/":
-        return "Service"
-    if path == "/api/v1/auth/me/":
-        return "User"
-    if path.startswith("/api/v1/auth/"):
-        return "Authentication"
-    if path == "/api/v1/organizations/me/":
-        return "Organization"
-    if "/departments/" in path:
-        return "Department"
-    if path.startswith("/api/v1/organizations/"):
-        return "Organization"
-    if "/employees/" in path:
-        return "Employee"
-    if path.startswith("/api/v1/directory/"):
-        return "Employee"
-    if path.startswith("/api/v1/projects/"):
-        return "Project"
-    if path.startswith("/api/v1/knowledge/"):
-        return "Knowledge Source"
-    return "Other"
+    """Resolve an endpoint's tag from its owning API/Django app."""
+    for prefix, tag in API_APP_TAGS:
+        if path.startswith(prefix):
+            return tag
+    return "System"
 
 
 class OrbyteSchemaGenerator(SchemaGenerator):
-    """Add cookie authentication and resource tags to the OpenAPI schema."""
+    """Add cookie authentication and Django-app tags to the OpenAPI schema."""
 
     def get_schema(self, request=None, public=False):
         schema = super().get_schema(request=request, public=public)
