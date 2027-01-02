@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useAppDispatch } from "@/app/hooks";
+import { loadDashboard } from "@/features/dashboard/store/dashboardSlice";
 import { useAppSelector } from "@/app/hooks";
 import type { ResourceItem } from "@/features/dashboard/services/dashboardService";
 import { Icon } from "@/shared/components/Icon";
@@ -16,9 +18,11 @@ function displayValue(item: ResourceItem): string {
 }
 
 export function ResourcePage({ section }: { section: keyof typeof resourceConfig }) {
+  const dispatch = useAppDispatch();
   const config = resourceConfig[section];
   const { data, status, error } = useAppSelector((state) => state.dashboard);
   const [query, setQuery] = useState("");
+  useEffect(() => { if (status === "idle") void dispatch(loadDashboard()); }, [dispatch, status]);
   const items = data?.[config.key] ?? [];
   const filtered = useMemo(() => items.filter((item) => {
     const searchText = [displayValue(item), item.email, item.status, item.role].filter((value): value is string => typeof value === "string").join(" ").toLowerCase();
