@@ -1,7 +1,7 @@
 import django.utils.timezone
 from django.db import migrations, models
 import django.db.models.deletion
-import apps.accounts.models
+import src.apps.accounts.models
 
 class Migration(migrations.Migration):
     initial = True
@@ -27,6 +27,6 @@ class Migration(migrations.Migration):
                 ("user_permissions", models.ManyToManyField(blank=True, help_text="Specific permissions for this user.", related_name="user_set", related_query_name="user", to="auth.permission", verbose_name="user permissions")),
             ],
             options={"ordering": ["first_name", "last_name", "email"], "indexes": [models.Index(fields=["organization", "role", "is_active"], name="user_org_role_active_idx")]},
-            managers=[("objects", apps.accounts.models.UserManager())],
+            managers=[("objects", src.apps.accounts.models.UserManager())],
         ),
     ]
