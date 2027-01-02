@@ -5,9 +5,9 @@ import { DashboardPage } from "@/pages/DashboardPage";
 import { WorkspacePage, workspaceScreens } from "@/features/workspace/WorkspacePages";
 import { Icon } from "@/shared/components/Icon";
 
-const groupOrder = ["Workspace", "Projects", "Employee", "Organization Admin", "Super Admin", "Identity", "System"];
+const groupOrder = ["Workspace", "Projects", "Employee", "Organization Admin", "Super Admin", "Identity", "System", "Platform"];
 const groupIcons: Record<string, "grid" | "folder" | "users" | "building" | "shield" | "book"> = {
-  Workspace: "grid", Projects: "folder", Employee: "users", "Organization Admin": "building", "Super Admin": "shield", Identity: "users", System: "book",
+  Workspace: "grid", Projects: "folder", Employee: "users", "Organization Admin": "building", "Super Admin": "shield", Identity: "users", System: "book", Platform: "grid",
 };
 
 function WorkspaceShell() {
