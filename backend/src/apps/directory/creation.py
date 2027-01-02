@@ -3,7 +3,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework import serializers
-from apps.organizations.models import Department
+from src.apps.organizations.models import Department
 from .models import EmployeeProfile
 
 User = get_user_model()

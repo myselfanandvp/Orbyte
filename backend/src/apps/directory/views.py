@@ -2,7 +2,7 @@ from django.db import transaction
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
-from apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
+from src.apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
 from .creation import EmployeeCreateSerializer
 from .models import EmployeeProfile
 from .serializers import EmployeeSerializer

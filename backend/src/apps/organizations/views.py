@@ -1,6 +1,6 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
-from apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
+from src.apps.accounts.permissions import IsOrganizationAdmin, IsOrganizationMember
 from .models import Department
 from .serializers import DepartmentSerializer, OrganizationSerializer
 
