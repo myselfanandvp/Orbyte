@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import { loadDashboard } from "@/features/dashboard/store/dashboardSlice";
+import { loadDashboard } from "@/features/dashboard";
 import { Icon } from "@/shared/components/Icon";
 
 const formatCount = (value: number) => new Intl.NumberFormat("en").format(value);
