@@ -1,9 +1,10 @@
 from django.conf import settings
+from django.template.loader import render_to_string
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.renderers import StaticHTMLRenderer
 from rest_framework.response import Response
 from rest_framework.schemas.openapi import SchemaGenerator
 from rest_framework.views import APIView
-from django.shortcuts import render
 
 from apps.accounts.authentication import CookieJWTAuthentication
 
@@ -67,7 +68,7 @@ class SwaggerUIView(APIView):
 
     authentication_classes = [CookieJWTAuthentication]
     permission_classes = [IsAuthenticated]
-    renderer_classes = []
+    renderer_classes = [StaticHTMLRenderer]
 
     def get(self, request):
-        return render(request, "swagger-ui.html")
+        return Response(render_to_string("swagger-ui.html"))
