@@ -43,12 +43,10 @@ Backend: `http://localhost:8000/api/v1/`
 
 ## API documentation
 
-- Swagger UI: `/api/v1/docs/`
-- OpenAPI schema: `/api/v1/schema/`
+- Swagger UI: `/api/v1/docs/` (public)
+- OpenAPI schema: `/api/v1/schema/` (public)
 
-Both endpoints require an authenticated user. Sign in through the API first so the browser has the HttpOnly access cookie. Keep the documentation page on the same origin as the API. Swagger UI loads its interface assets from jsDelivr, so the browser needs internet access for those assets.
-
-The generated schema documents Orbyte's access cookie as `cookieAuth`. Swagger UI sends browser cookies automatically and adds the CSRF header for unsafe requests. The access cookie is HttpOnly; do not copy JWT values into Swagger UI or expose them in browser storage.
+The documentation endpoints are intentionally public so developers can inspect the API before signing in. Protected operations in the generated schema continue to declare cookie JWT authentication. Swagger UI sends browser cookies automatically and adds the CSRF header for unsafe requests. The access cookie is HttpOnly; do not copy JWT values into Swagger UI or expose them in browser storage. Swagger UI loads its interface assets from jsDelivr, so the browser needs internet access for those assets.
 
 ## Browser authentication
 
@@ -60,18 +58,60 @@ The generated schema documents Orbyte's access cookie as `cookieAuth`. Swagger U
 
 Production uses HTTPS, secure JWT cookies, exact CORS/CSRF origins, strict allowed hosts and a strong secret. SQLite is intended for local development; choose and configure a production database before deployment.
 
-## API
+## API endpoints
 
-- `GET /api/v1/health/`
-- `GET /api/v1/auth/csrf/`
-- `POST /api/v1/auth/register/` — create organization and first org admin atomically
-- `POST /api/v1/auth/login/`, `POST /api/v1/auth/refresh/`, `POST /api/v1/auth/logout/`
-- `GET/PATCH /api/v1/auth/me/`
-- `GET /api/v1/organizations/me/`
-- `GET/POST /api/v1/organizations/departments/`; `GET/PATCH/DELETE /api/v1/organizations/departments/{id}/`
-- `GET/POST /api/v1/directory/employees/`; `GET/PATCH/DELETE /api/v1/directory/employees/{id}/`
-- `GET/POST /api/v1/projects/`; `GET/PATCH/DELETE /api/v1/projects/{id}/`
-- `GET/POST /api/v1/knowledge/sources/`; `GET/PATCH/DELETE /api/v1/knowledge/sources/{id}/`
+All application endpoints are versioned under `/api/v1/`. Routes are composed in `config/api/v1/urls.py`; each domain application owns its resource routes in its own `urls.py`. This keeps the version entry point small while keeping model/resource routing close to its domain.
+
+### Service
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health/` | Health check |
+
+### Authentication and current user
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/auth/csrf/` | Obtain a CSRF token |
+| POST | `/auth/register/` | Create an organization and its first administrator |
+| POST | `/auth/login/` | Authenticate and set JWT cookies |
+| POST | `/auth/refresh/` | Rotate/refresh JWT cookies |
+| POST | `/auth/logout/` | Revoke refresh token and clear cookies |
+| GET, PATCH | `/auth/me/` | Read or update the current user |
+
+### Organization
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/organizations/me/` | Retrieve the current user's organization |
+
+### Department
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET, POST | `/organizations/departments/` | List or create departments |
+| GET, PATCH, DELETE | `/organizations/departments/{id}/` | Retrieve, update or delete a department |
+
+### Employee
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET, POST | `/directory/employees/` | List or create employees |
+| GET, PATCH, DELETE | `/directory/employees/{id}/` | Retrieve, update or deactivate an employee |
+
+### Project
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET, POST | `/projects/` | List or create projects |
+| GET, PATCH, DELETE | `/projects/{id}/` | Retrieve, update or delete a project |
+
+### Knowledge source
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET, POST | `/knowledge/sources/` | List or create knowledge source metadata |
+| GET, PATCH, DELETE | `/knowledge/sources/{id}/` | Retrieve, update or delete a knowledge source |
 
 Collection endpoints use page-number pagination (25 records per page). Business queries are scoped to the authenticated user's organization. Cross-tenant project, department, manager and employee references are rejected. Knowledge APIs currently manage source metadata only; file parsing, embeddings, vector retrieval, RAG, leave/workflow management and audit events remain future modules.
 
